@@ -1,0 +1,4 @@
+-- Только для ранее созданных таблиц без record_no.
+USE trvp_005;
+ALTER TABLE trips ADD COLUMN record_no INT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE FIRST;
+ALTER TABLE passengers ADD COLUMN record_no INT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE FIRST;

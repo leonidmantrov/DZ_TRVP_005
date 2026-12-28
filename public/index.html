@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рейсы · Морской порт</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/script.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+      <path fill="#42dfcf" d="M4 25 23 3v22zm22-16 12 16H26z"/>
+      <path fill="none" stroke="white" stroke-width="3" d="M2 30q5 4 10 1t10 0 10 0 8 0M6 36q3 2 7 0t9 0 9 0 5 0"/>
+    </svg>
+    <strong>Морской порт</strong><span class="role"><i data-icon="user"></i>Администратор порта</span>
+  </div></header>
+  <main class="wrap">
+    <div class="heading"><h1>Управление рейсами</h1>
+      <button data-action="ferry"><i data-icon="ship"></i>Добавить паром</button>
+      <button data-action="destination"><i data-icon="pin"></i>Добавить пункт назначения</button>
+      <button class="primary" data-action="trip"><i data-icon="plus"></i>Новый рейс</button>
+    </div>
+    <div id="warning" role="alert"></div>
+    <div class="layout">
+      <aside><div class="line"><i data-icon="list"></i><h2>Список рейсов</h2><span id="count"></span></div>
+        <div id="list">Загрузка…</div>
+      </aside>
+      <section id="detail" aria-label="Сведения о рейсе"></section>
+    </div>
+  </main>
+  <dialog aria-labelledby="modalTitle">
+    <form>
+      <div class="line"><h2 id="modalTitle"></h2><button class="plain" type="button" aria-label="Закрыть" data-action="cancel"><i data-icon="close"></i></button></div>
+      <div id="fields"></div><div id="error" role="alert"></div>
+      <footer><button type="button" data-action="cancel">Отмена</button><button type="submit" class="primary">Сохранить</button></footer>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
